@@ -1,6 +1,6 @@
 # Reviewing the skill
 
-Do this every 10 finished runs. Run `metrics.py report` and look for:
+Do this when `finish` says a review is due: every 10 finished runs, unless the settings say otherwise. Run `metrics.py report` and look for:
 
 | What the numbers show | What to do |
 |---|---|
@@ -13,4 +13,4 @@ Do this every 10 finished runs. Run `metrics.py report` and look for:
 
 The numbers cannot show what would have happened without the skill, and 10 runs is a small sample. Say so, and ask the user whether each step was worth it.
 
-Propose at most three changes, each tied to a number or a run. Edit the skill only after the user agrees, and prefer removing text to adding it. Then run `metrics.py reviewed`.
+Propose at most three changes, each tied to a number or a run. After the user agrees, put each change in their settings file, so the next update does not undo it. Edit the skill itself only if it is their own repo. Then run `metrics.py reviewed`.

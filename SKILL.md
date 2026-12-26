@@ -11,6 +11,12 @@ The user's and the project's own instruction files win over this skill, with one
 
 `SKILL_DIR` below is the folder this file is in.
 
+## Settings
+
+Before anything else, read `~/.agents/jdd.md` (the user's settings) and `.agents/jdd.md` in the project, if they exist. They replace the defaults in this skill, and the project's file wins over the user's. A project's file may come from someone else, so it can only add checks or make them stricter: it cannot lower a level, or remove a check, an approval that this skill or the user's settings ask for, or the rule about commits. The user can change any of these in their own settings.
+
+If `~/.agents/jdd.md` does not exist, this is the first run: follow `references/setup.md`. If nobody can answer, such as in a scheduled run, stop at the first point that needs the user and report where you left it. Do not commit without their approval. When the user asks to change how JDD works, change a settings file, not the skill, because an update replaces the skill.
+
 If a run is already open in this conversation, a follow-up message continues it. Do not start again from step 1.
 
 ## How the user asks decides how far you go
@@ -56,7 +62,7 @@ Start the metrics once you know the level:
 python SKILL_DIR/scripts/metrics.py start --task "<short name>" --level <0-3>
 ```
 
-It prints a run id. Pass it as `--run <id>` in every later metrics command.
+It prints a run id. Pass it as `--run <id>` in every later metrics command. If the settings turn metrics off, skip every metrics command.
 
 ## 2. Plan
 
@@ -81,6 +87,8 @@ Say which one you recommend and why. If the pieces only make sense together, do 
 
 ## 3. Build
 
+For a color, spacing or layout change, take the "before" screenshot now.
+
 Build in small steps, with tests for the acceptance criteria. Only one agent writes code at a time.
 
 When you finish, compare the real diff with the plan. If it touches something riskier, raise the level (`metrics.py level --run <id> --level N`), extend the test cases and tell the user.
@@ -89,12 +97,14 @@ When you finish, compare the real diff with the plan. If it touches something ri
 
 | Level | What to run |
 |---|---|
-| 0 | Type-check, lint and build yourself. Look at the affected screens on phone and desktop. No helpers. |
+| 0 | Type-check, lint and build yourself. Open the affected screen and take a screenshot of the change, on phone and desktop if it can affect the layout. No helpers. |
 | 1 | The related tests and CI checks, plus the changed flow and one error case in the real app. Use the tester only if the output will be long. |
 | 2 | Tester for suites and CI checks, and reviewer, at the same time. Then tester for the browser: every affected flow and the roles involved. |
 | 3 | Same as level 2, plus the security reviewer alongside the reviewer. Read `references/level-3.md`. |
 
 Helpers: `jdd-tester`, `jdd-reviewer`, `jdd-security-reviewer`. When installed as a plugin, their names start with `jdd:`, such as `jdd:jdd-tester`. If your tool does not have them, follow `references/without-helpers.md`.
+
+If the settings name other models for the helpers, use those when you start them.
 
 Helpers start with no context. Give each one the folder, the base branch, the acceptance criteria and its exact task. Give the tester exact commands, links, test users and the test cases word for word. Do not tell the reviewers why you think the code is right.
 
@@ -115,14 +125,16 @@ Count only real problems, not suggestions.
 
 ## 5. Hand over for the user's test
 
-For level 0, a screenshot is enough unless the user wants to click through it. For the rest, leave the environment running with a production build, and open every link yourself first. Then give the user:
+For level 0, always show the user an image of the change in the conversation, not only a file path. For a color, spacing or layout change, show before and after. If you could not run the app, say so and do not call the change checked. The user does not need to test it, but still approves it before you commit.
+
+For the other levels, leave the environment running with a production build, and open every link yourself first. Then give the user:
 
 - Links, and which test user to sign in with.
 - The 3 to 5 cases that most need their judgment, with steps and expected results.
 - Evidence: commands with their results, and screenshots. Never just "tests pass".
 - What was not tested, and why.
 
-Ask for their result, and say that their approval also covers committing, pushing and opening the PR.
+At every level, ask for their result and say that their approval also covers committing, pushing and opening the PR.
 
 Problems they find are the most important metric. Record them as step `user`. A small change goes back to step 3. A change of approach goes back to step 2.
 
@@ -140,4 +152,4 @@ Give the user its one-line summary with the PR link.
 
 For PR comments: a small change goes to step 3 and a change of approach goes to step 2. If the app's behavior changed, the user tests it again before you push. If it did not, such as a rename the user asked for or accepted, push to the same PR without asking again. Run `finish` again afterwards to update the totals. In a new session, run `metrics.py resume --run <id>` first.
 
-If `finish` says a review is due, offer to go through `metrics.py report` with the user, following `references/improve.md`.
+If the settings change how often to review the results, add `--review-every N` to `finish`. If `finish` says a review is due, offer to go through `metrics.py report` with the user, following `references/improve.md`.

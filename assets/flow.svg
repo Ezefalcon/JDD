@@ -95,7 +95,7 @@
 <text x="700" y="1632" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
 <text x="850" y="1632" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
 <text x="1000" y="1632" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
-<text x="1130" y="1632" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
+<text x="1130" y="1632" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Image</text>
 <rect x="40" y="1650" width="1150" height="36" rx="6" fill="#e8f1fb"/>
 <text x="60" y="1674" font-size="16" font-weight="600" fill="#1f2933" text-anchor="start">1. Local</text>
 <text x="330" y="1674" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">New filter or optional field</text>

@@ -231,7 +231,7 @@ def finish(args):
     print(summary)
     if run["unpriced_models"]:
         print(f"Cost leaves out models with no price in metrics.py: {', '.join(run['unpriced_models'])}")
-    if runs_since_review() >= REVIEW_EVERY:
+    if runs_since_review() >= args.review_every:
         print(f"Review due: {runs_since_review()} finished runs since the last one.")
 
 
@@ -325,6 +325,8 @@ def build_parser():
     for name, action in (("fix-round", fix_round), ("resume", resume), ("finish", finish)):
         command = commands.add_parser(name)
         command.add_argument("--run", required=True)
+        if name == "finish":
+            command.add_argument("--review-every", type=int, default=REVIEW_EVERY)
         command.set_defaults(action=action)
 
     commands.add_parser("report").set_defaults(action=report)
