@@ -25,11 +25,19 @@ A skill for coding agents that takes a feature or a bug from request to PR, with
 /plugin install jdd --marketplace Ezefalcon/jdd
 ```
 
-**Other coding agents.** This installs the skill without the helper agents, so the main session does the reviews and tests itself:
+**Antigravity.** Run this in a terminal. It works for the IDE, the app and the CLI:
+
+```bash
+npx skills add Ezefalcon/jdd -g -a antigravity
+```
+
+**Other coding agents.** This lets you choose which ones to install it for:
 
 ```bash
 npx skills add Ezefalcon/jdd -g
 ```
+
+The last two install the skill without the helper agents, so the main session does the reviews and tests itself.
 
 Use only one of them for each tool, so the skill is not loaded twice. Then ask for a feature or report a bug as usual.
 
