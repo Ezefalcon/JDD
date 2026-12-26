@@ -19,27 +19,23 @@ A skill for coding agents that takes a feature or a bug from request to PR, with
 
 ## Install
 
-**Claude Code.** Type this in a session. It installs the skill and its three helper agents:
+**For all your AI tools.** Run this in a terminal:
+
+```bash
+npx skills add Ezefalcon/jdd -g -y -a universal claude-code antigravity
+```
+
+It keeps one global copy in `~/.agents/skills/jdd`, which many tools read directly, such as Codex, Cursor and OpenCode. Claude Code and Antigravity get a link to that same copy, so there is only one to update.
+
+**For Claude Code, with the helper agents.** The command above installs only the skill, so the main session does the reviews and tests itself. To have separate agents do them, type this in Claude Code:
 
 ```
 /plugin install jdd --marketplace Ezefalcon/jdd
 ```
 
-**Antigravity.** Run this in a terminal. It works for the IDE, the app and the CLI:
+If you use both commands, leave `claude-code` out of the first one, so Claude does not load the skill twice.
 
-```bash
-npx skills add Ezefalcon/jdd -g -a antigravity
-```
-
-**Other coding agents.** This lets you choose which ones to install it for:
-
-```bash
-npx skills add Ezefalcon/jdd -g
-```
-
-The last two install the skill without the helper agents, so the main session does the reviews and tests itself.
-
-Use only one of them for each tool, so the skill is not loaded twice. Then ask for a feature or report a bug as usual.
+Then ask for a feature or report a bug as usual.
 
 It needs Python 3.8 or later for the metrics, and works best with [CodeGraph](https://www.npmjs.com/package/@colbymchenry/codegraph) for finding what a change affects.
 
