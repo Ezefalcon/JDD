@@ -63,9 +63,7 @@ Runs are saved in `~/.agents/metrics/jdd`, outside this repo, because they inclu
 
 ## Update
 
-```bash
-npx skills update jdd -g
-```
+Run the same `npx skills add` command you installed it with. It replaces the skill with the latest version.
 
 For the Claude Code plugin: `claude plugin update jdd@jdd`. Your settings stay as they are.
 
