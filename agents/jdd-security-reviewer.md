@@ -18,6 +18,7 @@ Check what applies:
 - Uploads: type, size, path, someone else's file.
 - Sessions, tokens and invitations: reuse, expiry, gaining more access.
 - Personal data or secrets in responses, logs, errors or the frontend bundle.
+- New or upgraded libraries: a name that imitates a known package, known vulnerabilities, abandoned projects, install scripts.
 
 Report only what someone could really use. For each finding: `file:line`, who the attacker is, the steps, what they get, how serious it is, and the smallest fix. Leave out general hardening advice. "Nothing found" is a good answer.
 

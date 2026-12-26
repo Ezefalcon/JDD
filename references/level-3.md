@@ -1,6 +1,8 @@
 # Level 3: money or security
 
-Use the part that applies. If the change touches both, use both. The security reviewer runs in either case.
+Use the parts that apply. The security reviewer runs in every case.
+
+The goal of the manual test is to break the change, not to confirm that it works. For each flow, choose the corner cases that could really happen: empty, zero, negative and very large values, the wrong order, twice in a row, two people at once, a lost connection halfway, old data, and a user who should not be there.
 
 ## Money
 
@@ -18,6 +20,13 @@ Use the part that applies. If the change touches both, use both. The security re
 - Try another person's id in every id the change accepts.
 - Look at the full response and the logs for data that should not be there.
 - Never use real credentials or production.
+
+## New libraries
+
+- Check that it is the real package, with the exact name, and that it is maintained.
+- Look for known vulnerabilities with the project's audit command, such as `npm audit`.
+- Check the license, and whether a library the project already has does the same.
+- Test the flows that use it, and check that the build and the lock file include only what was expected.
 
 ## In the handover
 

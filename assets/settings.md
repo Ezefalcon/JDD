@@ -16,7 +16,7 @@ Every line below is the default, so this file changes nothing until you edit it.
 ## Checks
 
 - Level 0: always show me an image of the change
-- Always level 3: money and security
+- Always level 3: money, authentication, permissions, vulnerabilities and new libraries
 - Extra checks: none
 
 ## Helper agents

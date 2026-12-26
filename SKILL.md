@@ -54,7 +54,7 @@ Choose the level by the riskiest behavior that changes, not by the number of lin
 | 0 Cosmetic | Only how something looks or reads | Label, color, spacing |
 | 1 Local | One flow, no shared code | New optional filter or field that existing callers can ignore |
 | 2 Shared | Code that several flows use, or a status that others depend on | Shared component, lead stages, a migration |
-| 3 Money or security | Amounts, entries, balances, payments, interest, settlements; or login, permissions, tenant separation, public endpoints, uploads, personal data, secrets | Rounding a receipt, a new public endpoint |
+| 3 Money or security | Amounts, entries, balances, payments, interest, settlements; or anything about security: authentication, permissions, tenant separation, public endpoints, uploads, personal data, secrets, fixing a vulnerability, adding a library | Rounding a receipt, a login change, a new library |
 
 Start the metrics once you know the level:
 
@@ -95,16 +95,20 @@ When you finish, compare the real diff with the plan. If it touches something ri
 
 ## 4. Verify
 
-There are two kinds of tests. **Automated tests** are the project's suites and CI checks. The **manual test** is done by you or the tester, using the running app as a person would: open the screen, click, type and compare what appears with what was expected. It is not a browser test suite. If the change has no screen, do it by calling the API.
+Every change goes through three checks. The level decides how far each one goes.
 
-Write the test cases for this feature or bug before running them, each with its steps, data and expected result. If there was a plan, use the cases in it. For a bug, the first case is the one that failed. The level decides how much to test:
+- **Code tests:** the project's unit and integration tests, plus type-check, lint and build. If the project has an end-to-end suite, such as Playwright, run only the tests that cover the affected flows, from level 2 up.
+- **Code review:** every change is reviewed, at every level. At levels 0 and 1, reread your full diff as if someone else wrote it. From level 2 up, a separate agent does it.
+- **Manual test:** you or the tester use the running app as a person would: open the screen, click, type and compare what appears with what was expected. If the change has no screen, call the API.
 
-| Level | Automated tests and reviews | Manual test |
-|---|---|---|
-| 0 | Type-check, lint and build yourself. No helpers. | No test cases. Open the affected screen and take a screenshot of the change, on phone and desktop if it can affect the layout. |
-| 1 | The related tests and CI checks. Use the tester only if the output will be long. | The changed flow and one error case. |
-| 2 | Tester for suites and CI checks, and reviewer, at the same time. | Then the tester: every affected flow, with its error cases and the roles involved. |
-| 3 | Same as level 2, plus the security reviewer alongside the reviewer. | Same as level 2, plus the amounts calculated by hand, or the attempts to get in without permission. Read `references/level-3.md`. |
+Write the manual test cases for this feature or bug before running them, each with its steps, data and expected result. If there was a plan, use the cases in it. For a bug, the first case is the one that failed.
+
+| Level | Code tests | Code review | Manual test |
+|---|---|---|---|
+| 0 | Type-check, lint and build, yourself. | Yourself. | An image of the change: open the affected screen and take a screenshot, on phone and desktop if it can affect the layout. |
+| 1 | The related tests, type-check, lint and build. Use the tester only if the output will be long. | Yourself. | A simple test: the changed flow and one error case. |
+| 2 | All of them, by the tester. | The reviewer, at the same time as the tests. | By the tester: every screen related to the component or logic that changed, with the roles involved. |
+| 3 | Same as level 2. | The reviewer and the security reviewer, at the same time. | Level 2 plus corner cases: try hard to break it. Read `references/level-3.md`. |
 
 Helpers: `jdd-tester`, `jdd-reviewer`, `jdd-security-reviewer`. When installed as a plugin, their names start with `jdd:`, such as `jdd:jdd-tester`. If your tool does not have them, follow `references/without-helpers.md`.
 

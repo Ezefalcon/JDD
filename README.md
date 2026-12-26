@@ -2,7 +2,7 @@
 
 **Risk-driven development for coding agents.** Risk decides how much gets checked. You decide what ships: you approve the plan for anything that is not small or a fix, you approve the result, and you merge.
 
-A skill for coding agents that takes a feature or a bug from request to PR, with only as much checking as the change deserves. A new label gets a quick look. A change to payments or permissions gets automated tests, two reviews and a full manual test by the AI.
+A skill for coding agents that takes a feature or a bug from request to PR, with only as much checking as the change deserves. A new label gets a quick look. A change to payments or permissions gets every test, two reviews and a manual test by the AI that tries to break it.
 
 ![Workflow](assets/flow.svg)
 
@@ -11,6 +11,7 @@ A skill for coding agents that takes a feature or a bug from request to PR, with
 - **Starts by itself** when you ask for a feature or a change, or report a bug.
 - **Sets a level from 0 to 3** by risk, not by number of lines.
 - **Tests the app by hand.** The AI writes test cases for that feature or bug, then follows them in the running app as a person would. The level decides how many.
+- **Reviews every change.** Small ones by the same agent, larger ones by a separate agent, and money or security by two.
 - **Plans first**, with criteria that can be checked. If you ask for a fix, it goes straight to it.
 - **Offers a design for big changes**, after the plan and before any code: decisions, data, contracts and mockups.
 - **Asks how to deliver large changes**: separate PRs or one big PR.

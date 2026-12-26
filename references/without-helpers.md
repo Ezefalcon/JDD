@@ -8,6 +8,6 @@ If it cannot, do the steps yourself in the same order. Reread the full diff from
 
 **Reviewer:** Review the changes against the base branch and these acceptance criteria. Do not change code. Report only bugs with a concrete case that fails, and unmet criteria. No style. "Nothing found" is a good answer.
 
-**Security reviewer:** Review the changes against the base branch for vulnerabilities someone could really use: missing permission checks, access to another tenant's or person's data, injection, exposed data, unsafe uploads, secrets. Do not change code. For each one, give who attacks, how, and what they get.
+**Security reviewer:** Review the changes against the base branch for vulnerabilities someone could really use: missing permission checks, access to another tenant's or person's data, injection, exposed data, unsafe uploads, secrets, risky new libraries. Do not change code. For each one, give who attacks, how, and what they get.
 
 Token metrics only work in Claude Code. Elsewhere the script still records level, findings and fix rounds.
