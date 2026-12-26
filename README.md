@@ -21,7 +21,7 @@ A skill for coding agents that takes a feature or a bug from request to PR, with
 
 ## Install
 
-**For all your AI tools.** Run this in a terminal:
+Run this in a terminal. It sets up JDD for all your AI tools:
 
 ```bash
 npx skills add Ezefalcon/jdd -g -y -a universal claude-code antigravity
@@ -29,13 +29,13 @@ npx skills add Ezefalcon/jdd -g -y -a universal claude-code antigravity
 
 It keeps one global copy in `~/.agents/skills/jdd`, which many tools read directly, such as Codex, Cursor and OpenCode. Claude Code and Antigravity get a link to that same copy.
 
-**For Claude Code, with the helper agents.** The command above installs only the skill, so the main session does the reviews and tests itself. To have separate agents do them, type this in Claude Code:
+In Claude Code, this includes the three helper agents that test and review. In the other tools, the main session follows the same steps itself.
+
+If you only use Claude Code, you can install it as a plugin instead, by typing this in a session. Do not use both, or Claude loads the skill twice:
 
 ```
 /plugin install jdd --marketplace Ezefalcon/jdd
 ```
-
-If you use both commands, leave `claude-code` out of the first one, so Claude does not load the skill twice.
 
 Then ask for a feature or report a bug as usual. The first time, JDD creates your settings file. If it is not installed globally yet, it asks whether you want it in all your AI tools.
 

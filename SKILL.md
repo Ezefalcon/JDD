@@ -110,7 +110,7 @@ Write the manual test cases for this feature or bug before running them, each wi
 | 2 | All of them, by the tester. | The reviewer, at the same time as the tests. | By the tester: every screen related to the component or logic that changed, with the roles involved. |
 | 3 | Same as level 2. | The reviewer and the security reviewer, at the same time. | Level 2 plus corner cases: try hard to break it. Read `references/level-3.md`. |
 
-Helpers: `jdd-tester`, `jdd-reviewer`, `jdd-security-reviewer`. When installed as a plugin, their names start with `jdd:`, such as `jdd:jdd-tester`. If your tool does not have them, follow `references/without-helpers.md`.
+Helpers: `jdd-tester`, `jdd-reviewer`, `jdd-security-reviewer`. In Claude Code their names start with `jdd:`, such as `jdd:jdd-tester`. If your tool does not have them, follow `references/without-helpers.md`.
 
 If the settings name other models for the helpers, use those when you start them.
 
