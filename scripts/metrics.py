@@ -18,7 +18,7 @@ DATA_DIR = os.environ.get("JDD_METRICS_DIR") or os.path.join(HOME, ".agents", "m
 PROJECTS_DIR = os.environ.get("CLAUDE_PROJECTS_DIR") or os.path.join(HOME, ".claude", "projects")
 REVIEW_FILE = os.path.join(DATA_DIR, "last-review.json")
 REVIEW_EVERY = 10
-STEPS = ("tests", "review", "security", "browser", "user")
+STEPS = ("tests", "review", "security", "manual", "user")
 TOKEN_KINDS = ("input", "cache_write", "cache_read", "output")
 
 # USD per million tokens: input, output, cache read. Checked 2026-12-26.

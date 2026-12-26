@@ -95,12 +95,16 @@ When you finish, compare the real diff with the plan. If it touches something ri
 
 ## 4. Verify
 
-| Level | What to run |
-|---|---|
-| 0 | Type-check, lint and build yourself. Open the affected screen and take a screenshot of the change, on phone and desktop if it can affect the layout. No helpers. |
-| 1 | The related tests and CI checks, plus the changed flow and one error case in the real app. Use the tester only if the output will be long. |
-| 2 | Tester for suites and CI checks, and reviewer, at the same time. Then tester for the browser: every affected flow and the roles involved. |
-| 3 | Same as level 2, plus the security reviewer alongside the reviewer. Read `references/level-3.md`. |
+There are two kinds of tests. **Automated tests** are the project's suites and CI checks. The **manual test** is done by you or the tester, using the running app as a person would: open the screen, click, type and compare what appears with what was expected. It is not a browser test suite. If the change has no screen, do it by calling the API.
+
+Write the test cases for this feature or bug before running them, each with its steps, data and expected result. If there was a plan, use the cases in it. For a bug, the first case is the one that failed. The level decides how much to test:
+
+| Level | Automated tests and reviews | Manual test |
+|---|---|---|
+| 0 | Type-check, lint and build yourself. No helpers. | No test cases. Open the affected screen and take a screenshot of the change, on phone and desktop if it can affect the layout. |
+| 1 | The related tests and CI checks. Use the tester only if the output will be long. | The changed flow and one error case. |
+| 2 | Tester for suites and CI checks, and reviewer, at the same time. | Then the tester: every affected flow, with its error cases and the roles involved. |
+| 3 | Same as level 2, plus the security reviewer alongside the reviewer. | Same as level 2, plus the amounts calculated by hand, or the attempts to get in without permission. Read `references/level-3.md`. |
 
 Helpers: `jdd-tester`, `jdd-reviewer`, `jdd-security-reviewer`. When installed as a plugin, their names start with `jdd:`, such as `jdd:jdd-tester`. If your tool does not have them, follow `references/without-helpers.md`.
 
@@ -117,7 +121,7 @@ Helpers start with no context. Give each one the folder, the base branch, the ac
 Record what each step gave you, with 0 when it found nothing. If a step runs again, record it only if it finds something new:
 
 ```
-python SKILL_DIR/scripts/metrics.py found --run <id> --step tests|review|security|browser|user --count N [--note "..."]
+python SKILL_DIR/scripts/metrics.py found --run <id> --step tests|review|security|manual|user --count N [--note "..."]
 python SKILL_DIR/scripts/metrics.py fix-round --run <id>
 ```
 

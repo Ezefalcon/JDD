@@ -1,7 +1,7 @@
 {
   "name": "jdd",
   "description": "Risk-driven development for coding agents: from request to PR, with only as much checking as the change deserves.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": { "name": "Ezefalcon" },
   "repository": "https://github.com/Ezefalcon/jdd",
   "skills": ["./"]

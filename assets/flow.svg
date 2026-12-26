@@ -33,11 +33,11 @@
 <text x="600" y="697" font-size="21" font-weight="600" fill="#1f2933" text-anchor="middle">3. Build in small steps</text>
 <text x="600" y="723" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">Raise the level if the diff is riskier</text>
 <rect x="370" y="774" width="460" height="78" rx="10" fill="#e8f1fb" stroke="#5b8dc4" stroke-width="2"/>
-<text x="600" y="807" font-size="21" font-weight="600" fill="#1f2933" text-anchor="middle">4. Tests + code review</text>
+<text x="600" y="807" font-size="21" font-weight="600" fill="#1f2933" text-anchor="middle">4. Automated tests + code review</text>
 <text x="600" y="833" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">At the same time, by separate agents</text>
 <rect x="370" y="884" width="460" height="78" rx="10" fill="#e8f1fb" stroke="#5b8dc4" stroke-width="2"/>
-<text x="600" y="917" font-size="21" font-weight="600" fill="#1f2933" text-anchor="middle">5. Browser test</text>
-<text x="600" y="943" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">Affected flows in the real app</text>
+<text x="600" y="917" font-size="21" font-weight="600" fill="#1f2933" text-anchor="middle">5. Manual test by the AI</text>
+<text x="600" y="943" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">It writes test cases and uses the app like a person</text>
 <rect x="370" y="994" width="460" height="78" rx="10" fill="#e8f1fb" stroke="#5b8dc4" stroke-width="2"/>
 <text x="600" y="1027" font-size="21" font-weight="600" fill="#1f2933" text-anchor="middle">6. Environment left up</text>
 <text x="600" y="1053" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">Production build, checked links, test cases</text>
@@ -82,42 +82,42 @@
 <text x="1052" y="531" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">Decisions, data, mockups.</text>
 <text x="1052" y="553" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">You approve this too</text>
 <path d="M812 523 H932" fill="none" stroke="#52606d" stroke-width="2.5" marker-start="url(#n)" marker-end="url(#n)"/>
-<text x="600" y="1552" font-size="22" font-weight="700" fill="#1f2933" text-anchor="middle">Which agents wake up at each level</text>
+<text x="600" y="1552" font-size="22" font-weight="700" fill="#1f2933" text-anchor="middle">The level decides how much gets tested</text>
 <text x="60" y="1594" font-size="15" font-weight="600" fill="#52606d" text-anchor="start">Level</text>
-<text x="330" y="1594" font-size="15" font-weight="600" fill="#52606d" text-anchor="start">Example</text>
-<text x="700" y="1594" font-size="15" font-weight="600" fill="#52606d" text-anchor="middle">Tests (Sonnet)</text>
-<text x="850" y="1594" font-size="15" font-weight="600" fill="#52606d" text-anchor="middle">Review (Opus)</text>
-<text x="1000" y="1594" font-size="15" font-weight="600" fill="#52606d" text-anchor="middle">Security (Opus)</text>
-<text x="1130" y="1594" font-size="15" font-weight="600" fill="#52606d" text-anchor="middle">Browser</text>
+<text x="250" y="1594" font-size="15" font-weight="600" fill="#52606d" text-anchor="start">Example</text>
+<text x="560" y="1594" font-size="15" font-weight="600" fill="#52606d" text-anchor="middle">Auto tests</text>
+<text x="675" y="1594" font-size="15" font-weight="600" fill="#52606d" text-anchor="middle">Review</text>
+<text x="790" y="1594" font-size="15" font-weight="600" fill="#52606d" text-anchor="middle">Security</text>
+<text x="865" y="1594" font-size="15" font-weight="600" fill="#52606d" text-anchor="start">Manual test by the AI</text>
 <rect x="40" y="1608" width="1150" height="36" rx="6" fill="#f5f7fa"/>
 <text x="60" y="1632" font-size="16" font-weight="600" fill="#1f2933" text-anchor="start">0. Cosmetic</text>
-<text x="330" y="1632" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">Label, color, spacing</text>
-<text x="700" y="1632" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
-<text x="850" y="1632" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
-<text x="1000" y="1632" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
-<text x="1130" y="1632" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Image</text>
+<text x="250" y="1632" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">Label, color, spacing</text>
+<text x="560" y="1632" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Basic</text>
+<text x="675" y="1632" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
+<text x="790" y="1632" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
+<text x="865" y="1632" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">Image of the change</text>
 <rect x="40" y="1650" width="1150" height="36" rx="6" fill="#e8f1fb"/>
 <text x="60" y="1674" font-size="16" font-weight="600" fill="#1f2933" text-anchor="start">1. Local</text>
-<text x="330" y="1674" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">New filter or optional field</text>
-<text x="700" y="1674" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">If long</text>
-<text x="850" y="1674" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
-<text x="1000" y="1674" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
-<text x="1130" y="1674" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">If long</text>
+<text x="250" y="1674" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">New filter or optional field</text>
+<text x="560" y="1674" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Related</text>
+<text x="675" y="1674" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
+<text x="790" y="1674" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
+<text x="865" y="1674" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">Changed flow + 1 error case</text>
 <rect x="40" y="1692" width="1150" height="36" rx="6" fill="#d3e4f7"/>
 <text x="60" y="1716" font-size="16" font-weight="600" fill="#1f2933" text-anchor="start">2. Shared</text>
-<text x="330" y="1716" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">Shared component, lead stages</text>
-<text x="700" y="1716" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Yes</text>
-<text x="850" y="1716" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Yes</text>
-<text x="1000" y="1716" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
-<text x="1130" y="1716" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Yes</text>
+<text x="250" y="1716" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">Shared component, lead stages</text>
+<text x="560" y="1716" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Full</text>
+<text x="675" y="1716" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Yes</text>
+<text x="790" y="1716" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
+<text x="865" y="1716" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">Every affected flow, errors and roles</text>
 <rect x="40" y="1734" width="1150" height="36" rx="6" fill="#fde2cf"/>
 <text x="60" y="1758" font-size="16" font-weight="600" fill="#1f2933" text-anchor="start">3. Money or security</text>
-<text x="330" y="1758" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">Payments, entries, permissions</text>
-<text x="700" y="1758" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Yes</text>
-<text x="850" y="1758" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Yes</text>
-<text x="1000" y="1758" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Yes</text>
-<text x="1130" y="1758" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Yes</text>
-<text x="600" y="1802" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">With no agent, the main session does the checks itself.</text>
+<text x="250" y="1758" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">Payments, entries, permissions</text>
+<text x="560" y="1758" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Full</text>
+<text x="675" y="1758" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Yes</text>
+<text x="790" y="1758" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Yes</text>
+<text x="865" y="1758" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">Level 2 + exact amounts or permissions</text>
+<text x="600" y="1802" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">The AI writes the test cases for each feature or bug. Separate agents test and review from level 2 up.</text>
 <text x="600" y="50" font-size="30" font-weight="700" fill="#1f2933" text-anchor="middle">JDD: Judgment-Driven Development</text>
 <rect x="425" y="73" width="18" height="18" rx="4" fill="#e8f1fb" stroke="#5b8dc4" stroke-width="2"/><rect x="615" y="73" width="18" height="18" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
 <text x="452" y="88" font-size="16" font-weight="400" fill="#52606d" text-anchor="start">Agent does this</text>
