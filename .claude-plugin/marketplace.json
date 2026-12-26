@@ -1,0 +1,11 @@
+{
+  "name": "jdd",
+  "owner": { "name": "Ezefalcon" },
+  "plugins": [
+    {
+      "name": "jdd",
+      "source": "./",
+      "description": "Risk-driven development for coding agents: from request to PR, with only as much checking as the change deserves."
+    }
+  ]
+}

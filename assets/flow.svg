@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1837" width="1200" height="1837" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="JDD workflow from request to merge, with fix and re-plan loops"><defs><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52606d"/></marker><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6d28d9"/></marker></defs><rect width="1200" height="1837" fill="#ffffff"/><path d="M600 168 V197" fill="none" stroke="#52606d" stroke-width="2.5"  marker-end="url(#n)"/>
+<path d="M600 278 V307" fill="none" stroke="#52606d" stroke-width="2.5"  marker-end="url(#n)"/>
+<path d="M600 388 V417" fill="none" stroke="#52606d" stroke-width="2.5"  marker-end="url(#n)"/>
+<path d="M600 632 V661" fill="none" stroke="#52606d" stroke-width="2.5"  marker-end="url(#n)"/>
+<path d="M600 742 V771" fill="none" stroke="#52606d" stroke-width="2.5"  marker-end="url(#n)"/>
+<path d="M600 852 V881" fill="none" stroke="#52606d" stroke-width="2.5"  marker-end="url(#n)"/>
+<path d="M600 962 V991" fill="none" stroke="#52606d" stroke-width="2.5"  marker-end="url(#n)"/>
+<path d="M600 1072 V1101" fill="none" stroke="#52606d" stroke-width="2.5"  marker-end="url(#n)"/>
+<path d="M600 1182 V1211" fill="none" stroke="#52606d" stroke-width="2.5"  marker-end="url(#n)"/>
+<path d="M600 1292 V1321" fill="none" stroke="#52606d" stroke-width="2.5"  marker-end="url(#n)"/>
+<path d="M600 1402 V1431" fill="none" stroke="#52606d" stroke-width="2.5"  marker-end="url(#n)"/>
+<path d="M370 239.0 H300 V687.0 H367" fill="none" stroke="#52606d" stroke-width="2.5"  marker-end="url(#n)"/>
+<path d="M370 1363.0 H300 V803.0" fill="none" stroke="#b45309" stroke-width="2.5"/>
+<path d="M300 804.0 V719.0 H367" fill="none" stroke="#b45309" stroke-width="2.5"  marker-end="url(#f)"/>
+<path d="M370 813.0 H300" fill="none" stroke="#b45309" stroke-width="2.5"/>
+<path d="M370 923.0 H300" fill="none" stroke="#b45309" stroke-width="2.5"/>
+<path d="M370 1143.0 H300" fill="none" stroke="#b45309" stroke-width="2.5"/>
+<path d="M830 1363.0 H900 V349.0 H833" fill="none" stroke="#6d28d9" stroke-width="2.5"  marker-end="url(#p)"/>
+<path d="M830 459 H900" fill="none" stroke="#6d28d9" stroke-width="2.5"/>
+<path d="M830 1143.0 H900" fill="none" stroke="#6d28d9" stroke-width="2.5"/>
+<rect x="500" y="120" width="200" height="48" rx="24" fill="#1f2933"/>
+<text x="600" y="151" font-size="19" font-weight="600" fill="#ffffff" text-anchor="middle">Feature or bug</text>
+<rect x="370" y="200" width="460" height="78" rx="10" fill="#e8f1fb" stroke="#5b8dc4" stroke-width="2"/>
+<text x="600" y="233" font-size="21" font-weight="600" fill="#1f2933" text-anchor="middle">1. Understand and size</text>
+<text x="600" y="259" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">CodeGraph shows the impact, risk sets the level</text>
+<rect x="370" y="310" width="460" height="78" rx="10" fill="#e8f1fb" stroke="#5b8dc4" stroke-width="2"/>
+<text x="600" y="343" font-size="21" font-weight="600" fill="#1f2933" text-anchor="middle">2. Plan + acceptance criteria</text>
+<text x="600" y="369" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">What changes, and how we will know it works</text>
+<rect x="370" y="420" width="460" height="212" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="600" y="453" font-size="21" font-weight="600" fill="#1f2933" text-anchor="middle">You approve the plan</text>
+<text x="600" y="479" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">For a big change, it also asks:</text>
+<rect x="370" y="664" width="460" height="78" rx="10" fill="#e8f1fb" stroke="#5b8dc4" stroke-width="2"/>
+<text x="600" y="697" font-size="21" font-weight="600" fill="#1f2933" text-anchor="middle">3. Build in small steps</text>
+<text x="600" y="723" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">Raise the level if the diff is riskier</text>
+<rect x="370" y="774" width="460" height="78" rx="10" fill="#e8f1fb" stroke="#5b8dc4" stroke-width="2"/>
+<text x="600" y="807" font-size="21" font-weight="600" fill="#1f2933" text-anchor="middle">4. Tests + code review</text>
+<text x="600" y="833" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">At the same time, by separate agents</text>
+<rect x="370" y="884" width="460" height="78" rx="10" fill="#e8f1fb" stroke="#5b8dc4" stroke-width="2"/>
+<text x="600" y="917" font-size="21" font-weight="600" fill="#1f2933" text-anchor="middle">5. Browser test</text>
+<text x="600" y="943" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">Affected flows in the real app</text>
+<rect x="370" y="994" width="460" height="78" rx="10" fill="#e8f1fb" stroke="#5b8dc4" stroke-width="2"/>
+<text x="600" y="1027" font-size="21" font-weight="600" fill="#1f2933" text-anchor="middle">6. Environment left up</text>
+<text x="600" y="1053" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">Production build, checked links, test cases</text>
+<rect x="370" y="1104" width="460" height="78" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="600" y="1137" font-size="21" font-weight="600" fill="#1f2933" text-anchor="middle">You test it</text>
+<text x="600" y="1163" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">The 3 to 5 cases that need your judgment</text>
+<rect x="370" y="1214" width="460" height="78" rx="10" fill="#e8f1fb" stroke="#5b8dc4" stroke-width="2"/>
+<text x="600" y="1247" font-size="21" font-weight="600" fill="#1f2933" text-anchor="middle">7. Open or update the PR</text>
+<text x="600" y="1273" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">Evidence, what was not tested, metrics saved</text>
+<rect x="370" y="1324" width="460" height="78" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="600" y="1357" font-size="21" font-weight="600" fill="#1f2933" text-anchor="middle">You review the PR</text>
+<text x="600" y="1383" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">Comment, or accept it</text>
+<rect x="500" y="1434" width="200" height="48" rx="24" fill="#1f2933"/>
+<text x="600" y="1465" font-size="19" font-weight="600" fill="#ffffff" text-anchor="middle">You merge</text>
+<text x="280" y="369.0" font-size="19" font-weight="600" fill="#1f2933" text-anchor="end">Bug or small change</text>
+<text x="280" y="394.0" font-size="16" font-weight="400" fill="#52606d" text-anchor="end">You asked for a fix, or it is</text>
+<text x="280" y="416.0" font-size="16" font-weight="400" fill="#52606d" text-anchor="end">small and obvious: no plan</text>
+<text x="280" y="438.0" font-size="16" font-weight="400" fill="#52606d" text-anchor="end">approval, same checks</text>
+<text x="280" y="1003.0" font-size="19" font-weight="600" fill="#b45309" text-anchor="end">Small fix</text>
+<text x="280" y="1028.0" font-size="16" font-weight="400" fill="#52606d" text-anchor="end">Fix it, then rerun only</text>
+<text x="280" y="1050.0" font-size="16" font-weight="400" fill="#52606d" text-anchor="end">what the fix affects</text>
+<text x="920" y="913.0" font-size="19" font-weight="600" fill="#6d28d9" text-anchor="start">Back to Plan</text>
+<text x="920" y="938.0" font-size="16" font-weight="400" fill="#52606d" text-anchor="start">The approach or the</text>
+<text x="920" y="960.0" font-size="16" font-weight="400" fill="#52606d" text-anchor="start">criteria need to change</text>
+<rect x="905" y="193.0" width="265" height="92" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="1037" y="223.0" font-size="19" font-weight="600" fill="#1f2933" text-anchor="middle">Missing context?</text>
+<text x="1037" y="247.0" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">It stops and asks you: a</text>
+<text x="1037" y="269.0" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">.sql file, logs or a screenshot</text>
+<path d="M833 239.0 H902" fill="none" stroke="#52606d" stroke-width="2.5" marker-start="url(#n)" marker-end="url(#n)"/>
+<text x="392" y="529" font-size="16" font-weight="600" fill="#1f2933" text-anchor="start">Design it first?</text>
+<rect x="545" y="502" width="125" height="42" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<text x="607.5" y="529" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">No, build it</text>
+<rect x="682" y="502" width="125" height="42" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<text x="744.5" y="529" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Yes, design</text>
+<text x="392" y="593" font-size="16" font-weight="600" fill="#1f2933" text-anchor="start">How to deliver it?</text>
+<rect x="545" y="566" width="125" height="42" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<text x="607.5" y="593" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Separate PRs</text>
+<rect x="682" y="566" width="125" height="42" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<text x="744.5" y="593" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">One big PR</text>
+<rect x="935" y="477" width="235" height="92" rx="10" fill="#e8f1fb" stroke="#5b8dc4" stroke-width="2"/>
+<text x="1052" y="507" font-size="19" font-weight="600" fill="#1f2933" text-anchor="middle">Design</text>
+<text x="1052" y="531" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">Decisions, data, mockups.</text>
+<text x="1052" y="553" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">You approve this too</text>
+<path d="M812 523 H932" fill="none" stroke="#52606d" stroke-width="2.5" marker-start="url(#n)" marker-end="url(#n)"/>
+<text x="600" y="1552" font-size="22" font-weight="700" fill="#1f2933" text-anchor="middle">Which agents wake up at each level</text>
+<text x="60" y="1594" font-size="15" font-weight="600" fill="#52606d" text-anchor="start">Level</text>
+<text x="330" y="1594" font-size="15" font-weight="600" fill="#52606d" text-anchor="start">Example</text>
+<text x="700" y="1594" font-size="15" font-weight="600" fill="#52606d" text-anchor="middle">Tests (Sonnet)</text>
+<text x="850" y="1594" font-size="15" font-weight="600" fill="#52606d" text-anchor="middle">Review (Opus)</text>
+<text x="1000" y="1594" font-size="15" font-weight="600" fill="#52606d" text-anchor="middle">Security (Opus)</text>
+<text x="1130" y="1594" font-size="15" font-weight="600" fill="#52606d" text-anchor="middle">Browser</text>
+<rect x="40" y="1608" width="1150" height="36" rx="6" fill="#f5f7fa"/>
+<text x="60" y="1632" font-size="16" font-weight="600" fill="#1f2933" text-anchor="start">0. Cosmetic</text>
+<text x="330" y="1632" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">Label, color, spacing</text>
+<text x="700" y="1632" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
+<text x="850" y="1632" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
+<text x="1000" y="1632" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
+<text x="1130" y="1632" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
+<rect x="40" y="1650" width="1150" height="36" rx="6" fill="#e8f1fb"/>
+<text x="60" y="1674" font-size="16" font-weight="600" fill="#1f2933" text-anchor="start">1. Local</text>
+<text x="330" y="1674" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">New filter or optional field</text>
+<text x="700" y="1674" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">If long</text>
+<text x="850" y="1674" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
+<text x="1000" y="1674" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
+<text x="1130" y="1674" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">If long</text>
+<rect x="40" y="1692" width="1150" height="36" rx="6" fill="#d3e4f7"/>
+<text x="60" y="1716" font-size="16" font-weight="600" fill="#1f2933" text-anchor="start">2. Shared</text>
+<text x="330" y="1716" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">Shared component, lead stages</text>
+<text x="700" y="1716" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Yes</text>
+<text x="850" y="1716" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Yes</text>
+<text x="1000" y="1716" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">-</text>
+<text x="1130" y="1716" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Yes</text>
+<rect x="40" y="1734" width="1150" height="36" rx="6" fill="#fde2cf"/>
+<text x="60" y="1758" font-size="16" font-weight="600" fill="#1f2933" text-anchor="start">3. Money or security</text>
+<text x="330" y="1758" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">Payments, entries, permissions</text>
+<text x="700" y="1758" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Yes</text>
+<text x="850" y="1758" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Yes</text>
+<text x="1000" y="1758" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Yes</text>
+<text x="1130" y="1758" font-size="16" font-weight="400" fill="#1f2933" text-anchor="middle">Yes</text>
+<text x="600" y="1802" font-size="16" font-weight="400" fill="#52606d" text-anchor="middle">With no agent, the main session does the checks itself.</text>
+<text x="600" y="50" font-size="30" font-weight="700" fill="#1f2933" text-anchor="middle">JDD: Judgment-Driven Development</text>
+<rect x="425" y="73" width="18" height="18" rx="4" fill="#e8f1fb" stroke="#5b8dc4" stroke-width="2"/><rect x="615" y="73" width="18" height="18" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="452" y="88" font-size="16" font-weight="400" fill="#52606d" text-anchor="start">Agent does this</text>
+<text x="642" y="88" font-size="16" font-weight="400" fill="#52606d" text-anchor="start">You decide</text></svg>

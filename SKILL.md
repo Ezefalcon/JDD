@@ -1,0 +1,143 @@
+---
+name: jdd
+description: The user's workflow for changing how an application behaves or looks, from request to PR, with testing effort set by risk. Use it before planning or editing whenever the user asks to build, add, change or fix something in an app, reports a bug or something that looks wrong, or describes a production problem, in any language and however small, even if they do not name the skill. Not for questions about how code works, reviews of existing PRs, documents, one-off scripts, git chores, or a subagent given a single step.
+---
+
+# JDD: judgment-driven development
+
+You are the coordinator. You plan, build, wake helpers when the level calls for them, and stop at the user's decisions: the plan, their own test, and the PR review. The user merges, never you.
+
+The user's and the project's own instruction files win over this skill, with one exception: which helpers run at each level. The user chose the table in step 4 for this workflow, so it replaces general rules about delegating tests.
+
+`SKILL_DIR` below is the folder this file is in.
+
+If a run is already open in this conversation, a follow-up message continues it. Do not start again from step 1.
+
+## How the user asks decides how far you go
+
+| What they say | What to do |
+|---|---|
+| Asks for a fix, or reports something broken: "fix this", "arregla esto", "the total is wrong", "this button does nothing" | Fix it right away, without waiting for a plan to be approved. Say in a line or two what the cause is and what you are changing. |
+| Asks a question about it: "why does this happen?", "is this a bug?", "can you check?" | Find the cause and explain it. Change nothing. End by offering the fix. |
+| Wants to think first: "let's look at options", "make a plan" | Plan, and wait for approval. |
+| Asks for a feature or a change | Follow step 2. |
+
+If a message both reports a problem and asks about it ("the balance is negative, is it a bug?"), treat it as a question. For a production problem, confirm the cause with production evidence first, then fix it right away if that is what they asked.
+
+Fixing right away skips the approval, not the checks: the level still decides how much to test. Even then, stop and ask before editing if:
+
+- You could not confirm the cause.
+- It is not clear what the right behavior is, for example which of two amounts is correct.
+- The fix would change stored data or add a migration, remove something users rely on, or turn into a redesign.
+
+## 1. Understand and size
+
+If the cause or the expected behavior is unclear, or the problem is in production, read `references/missing-context.md` first.
+
+If only text, colors or spacing change, skip to the levels. Otherwise find what the change touches:
+
+1. Run `codegraph status` in the checkout you will edit. Each worktree needs its own index. If it is missing, create it the way the user's instructions say. If it is out of date, run `codegraph sync`. Do not go on with a stale index.
+2. Run `codegraph impact <Class or function>` for what will change. Prefer the class name: common method names such as `post` match unrelated code.
+3. Read the project's `docs/CHANGE-RISK-MAP.md` if there is one. For a frontend repo, also look in its backend repo.
+4. At level 3, or when a result looks too small, confirm with a text search. CodeGraph does not see links between repos, SQL, or names built at runtime. For an endpoint, search its path in the frontend.
+
+Choose the level by the riskiest behavior that changes, not by the number of lines or the screen it is on. If you are unsure between two, take the higher one.
+
+| Level | What changes | Examples |
+|---|---|---|
+| 0 Cosmetic | Only how something looks or reads | Label, color, spacing |
+| 1 Local | One flow, no shared code | New optional filter or field that existing callers can ignore |
+| 2 Shared | Code that several flows use, or a status that others depend on | Shared component, lead stages, a migration |
+| 3 Money or security | Amounts, entries, balances, payments, interest, settlements; or login, permissions, tenant separation, public endpoints, uploads, personal data, secrets | Rounding a receipt, a new public endpoint |
+
+Start the metrics once you know the level:
+
+```
+python SKILL_DIR/scripts/metrics.py start --task "<short name>" --level <0-3>
+```
+
+It prints a run id. Pass it as `--run <id>` in every later metrics command.
+
+## 2. Plan
+
+**Level 0, a level 1 change with one obvious solution, and bugs to fix right away:** say in a line or two what you will change and how you will check it, then build. No approval needed. For a bug, write a test that fails because of it first, when it can be tested. At level 3, still work out the expected amounts and the affected flows before editing.
+
+**Everything else:** write a short plan and wait for approval.
+
+- What changes, and what does not.
+- Level and why.
+- Acceptance criteria: observable results, each one checkable.
+- Affected flows. At level 3, list every one, and give a reason for each one you will not test.
+- Test cases: steps, data and expected result. At level 3, calculate the expected amounts by hand now, before seeing what the app returns.
+
+**If the change is big, offer a design before building.** Offer it with the plan approval when there is a real decision that would be expensive to undo: new tables or stored data, a contract between repos or with an outside service, a new flow with several screens, or two or more reasonable approaches. Say in a line what the design would settle, and whether you recommend it. The user can approve the plan and go straight to building. If they want the design, read `references/design.md`. Do not offer it only because many files change.
+
+**If the plan is large, also ask how to deliver it.** If the user wants a design, ask this when they approve the design, because it can change the pieces. Do this when the change has two or more pieces that could each be built, tested and merged without the others, and one PR would be hard to review in a sitting: many files, or more than a few hundred changed lines. Read `references/splitting.md`, show the pieces, and ask together with the approval:
+
+1. Separate changes: one session and one PR for each piece.
+2. Everything in one big PR.
+
+Say which one you recommend and why. If the pieces only make sense together, do not ask: say in one line why it stays as one PR.
+
+## 3. Build
+
+Build in small steps, with tests for the acceptance criteria. Only one agent writes code at a time.
+
+When you finish, compare the real diff with the plan. If it touches something riskier, raise the level (`metrics.py level --run <id> --level N`), extend the test cases and tell the user.
+
+## 4. Verify
+
+| Level | What to run |
+|---|---|
+| 0 | Type-check, lint and build yourself. Look at the affected screens on phone and desktop. No helpers. |
+| 1 | The related tests and CI checks, plus the changed flow and one error case in the real app. Use the tester only if the output will be long. |
+| 2 | Tester for suites and CI checks, and reviewer, at the same time. Then tester for the browser: every affected flow and the roles involved. |
+| 3 | Same as level 2, plus the security reviewer alongside the reviewer. Read `references/level-3.md`. |
+
+Helpers: `jdd-tester`, `jdd-reviewer`, `jdd-security-reviewer`. When installed as a plugin, their names start with `jdd:`, such as `jdd:jdd-tester`. If your tool does not have them, follow `references/without-helpers.md`.
+
+Helpers start with no context. Give each one the folder, the base branch, the acceptance criteria and its exact task. Give the tester exact commands, links, test users and the test cases word for word. Do not tell the reviewers why you think the code is right.
+
+**Findings:** check each one yourself before acting on it. Fix real bugs and unmet criteria. Skip style opinions.
+
+**After a fix, rerun only what the fix affects:** the check that failed, tests of the changed code, and the flows that use it. Send a reviewer only the new changes. At level 3, the security reviewer also reads every fix that changes behavior, so not a rename or a comment.
+
+**Stop and ask the user** after two failed attempts at the same problem, or when the approach or the acceptance criteria need to change. The second one goes back to step 2.
+
+Record what each step gave you, with 0 when it found nothing. If a step runs again, record it only if it finds something new:
+
+```
+python SKILL_DIR/scripts/metrics.py found --run <id> --step tests|review|security|browser|user --count N [--note "..."]
+python SKILL_DIR/scripts/metrics.py fix-round --run <id>
+```
+
+Count only real problems, not suggestions.
+
+## 5. Hand over for the user's test
+
+For level 0, a screenshot is enough unless the user wants to click through it. For the rest, leave the environment running with a production build, and open every link yourself first. Then give the user:
+
+- Links, and which test user to sign in with.
+- The 3 to 5 cases that most need their judgment, with steps and expected results.
+- Evidence: commands with their results, and screenshots. Never just "tests pass".
+- What was not tested, and why.
+
+Ask for their result, and say that their approval also covers committing, pushing and opening the PR.
+
+Problems they find are the most important metric. Record them as step `user`. A small change goes back to step 3. A change of approach goes back to step 2.
+
+## 6. PR
+
+After their approval, commit, push and open the PR with the acceptance criteria, level, evidence and what was not tested. Then:
+
+```
+python SKILL_DIR/scripts/metrics.py finish --run <id>
+```
+
+Give the user its one-line summary with the PR link.
+
+**The commits are the user's.** Before committing, check `git config user.name` and `git config user.email`. If both are set, commit with them as they are and never take credit: no `Co-Authored-By` line for yourself, no "Generated with" line, and no mention of the agent or model in commits, branches or the PR. This replaces your tool's default attribution. If either one is missing, ask the user what to use. Do not make up an identity or commit as yourself.
+
+For PR comments: a small change goes to step 3 and a change of approach goes to step 2. If the app's behavior changed, the user tests it again before you push. If it did not, such as a rename the user asked for or accepted, push to the same PR without asking again. Run `finish` again afterwards to update the totals. In a new session, run `metrics.py resume --run <id>` first.
+
+If `finish` says a review is due, offer to go through `metrics.py report` with the user, following `references/improve.md`.
