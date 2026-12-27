@@ -1,7 +1,7 @@
 # My JDD settings
 
 JDD reads this file before every feature or bug. Updates never change it. Write in your own words: delete what you do not need and add any rule you want.
-For rules that only apply to one project, create `.agents/jdd.md` in that project.
+For rules that only apply to one project, create `.agents/jdd.md` in that project, or `~/.agents/jdd/<repo>.md` to keep them private.
 
 Every line below is the default, so this file changes nothing until you edit it.
 
@@ -21,9 +21,11 @@ Every line below is the default, so this file changes nothing until you edit it.
 
 ## Helper agents
 
-- Tester: Sonnet
-- Reviewer: Opus
-- Security reviewer: Opus
+| | Claude Code | Antigravity |
+|---|---|---|
+| Tester | Sonnet | Gemini Flash |
+| Reviewer | Opus, medium effort | Gemini Pro |
+| Security reviewer | Opus, medium effort | Gemini Pro |
 
 ## Commits and PRs
 

@@ -29,7 +29,20 @@ npx skills add Ezefalcon/jdd -g -y -a universal claude-code antigravity
 
 It keeps one global copy in `~/.agents/skills/jdd`, which many tools read directly, such as Codex, Cursor and OpenCode. Claude Code and Antigravity get a link to that same copy.
 
-In Claude Code, this includes the three helper agents that test and review. In the other tools, the main session follows the same steps itself.
+The three helper agents that test and review work in two tools:
+
+| Agent | Claude Code | Antigravity |
+|---|---|---|
+| Tester | Sonnet | Gemini Flash |
+| Reviewer and security reviewer | Opus, medium effort | Gemini Pro |
+
+Claude Code finds them by itself. For Antigravity, JDD creates them the first time it runs, or you can do it now and restart Antigravity:
+
+```bash
+python ~/.agents/skills/jdd/scripts/antigravity.py install
+```
+
+Antigravity has no effort setting for agents, so Gemini uses its own default. In other tools, the main session follows the same steps itself.
 
 If you only use Claude Code, you can install it as a plugin instead, by typing this in a session. Do not use both, or Claude loads the skill twice:
 
@@ -47,7 +60,7 @@ Token counts only work in Claude Code.
 
 Your settings are in `~/.agents/jdd.md`. Edit the file, or tell your agent what to change, such as "JDD: always ask me before fixing a bug". You can change when it asks, what it checks, which models the helpers use, your commit rules and the metrics, or add rules of your own.
 
-For rules that only apply to one project, create `.agents/jdd.md` in that project. It wins over your own settings, but it can only add checks or make them stricter.
+For rules that only apply to one project, create `.agents/jdd.md` in that project. It wins over your own settings, but it can only add checks or make them stricter. To keep notes about a project private, use `~/.agents/jdd/<repo>.md` instead.
 
 Do not edit the skill itself: an update would replace your changes. To change how it works for everyone, fork this repo.
 
@@ -71,10 +84,13 @@ For the Claude Code plugin: `claude plugin update jdd@jdd`. Your settings stay a
 
 ## Uninstall
 
+If you use Antigravity, run the first line to remove its agents before removing the skill:
+
 ```bash
+python ~/.agents/skills/jdd/scripts/antigravity.py remove
 npx skills remove jdd -g -y
 ```
 
 For the Claude Code plugin: `/plugin uninstall jdd@jdd`.
 
-Both leave your settings and metrics in place. To remove those too, delete `~/.agents/jdd.md` and `~/.agents/metrics/jdd`.
+Both leave your settings and metrics in place. To remove those too, delete `~/.agents/jdd.md`, `~/.agents/jdd` and `~/.agents/metrics/jdd`.

@@ -17,6 +17,10 @@ Leave out `claude-code` if JDD is installed as a Claude Code plugin, because Cla
 
 Never run the install over a global copy that already exists.
 
-## 2. Create the settings file
+## 2. Create the helper agents for Antigravity
+
+If `~/.gemini/config` exists, run `python SKILL_DIR/scripts/antigravity.py install`. Antigravity may need a restart to see them.
+
+## 3. Create the settings file
 
 Copy `assets/settings.md` to `~/.agents/jdd.md` without changing it. Tell the user in one line that they can edit that file, or just ask you to change how JDD works. The file also marks the setup as done, so create it even if they said no.

@@ -2,6 +2,7 @@
 name: jdd-reviewer
 description: Reviews a diff for real bugs and unmet acceptance criteria, without editing. Used by the jdd skill.
 model: opus
+effort: medium
 disallowedTools: Edit, Write, NotebookEdit, Agent
 ---
 

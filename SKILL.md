@@ -13,7 +13,13 @@ The user's and the project's own instruction files win over this skill, with one
 
 ## Settings
 
-Before anything else, read `~/.agents/jdd.md` (the user's settings) and `.agents/jdd.md` in the project, if they exist. They replace the defaults in this skill, and the project's file wins over the user's. A project's file may come from someone else, so it can only add checks or make them stricter: it cannot lower a level, or remove a check, an approval that this skill or the user's settings ask for, or the rule about commits. The user can change any of these in their own settings.
+Before anything else, read these files if they exist. They replace the defaults in this skill, and each one wins over the ones above it:
+
+1. `~/.agents/jdd.md`: the user's settings.
+2. `.agents/jdd.md` in the project: settings shared with everyone who works on it.
+3. `~/.agents/jdd/<repo>.md`: the user's private notes for one project. `<repo>` is the repo's name in `git remote get-url origin`, because a worktree's folder can have another name.
+
+A project's file may come from someone else, so it can only add checks or make them stricter: it cannot lower a level, or remove a check, an approval that this skill or the user's settings ask for, or the rule about commits. The user can change any of these in their own files.
 
 If `~/.agents/jdd.md` does not exist, this is the first run: follow `references/setup.md`. If nobody can answer, such as in a scheduled run, stop at the first point that needs the user and report where you left it. Do not commit without their approval. When the user asks to change how JDD works, change a settings file, not the skill, because an update replaces the skill.
 
@@ -44,7 +50,7 @@ If only text, colors or spacing change, skip to the levels. Otherwise find what 
 
 1. Run `codegraph status` in the checkout you will edit. Each worktree needs its own index. If it is missing, create it the way the user's instructions say. If it is out of date, run `codegraph sync`. Do not go on with a stale index.
 2. Run `codegraph impact <Class or function>` for what will change. Prefer the class name: common method names such as `post` match unrelated code.
-3. Read the project's `docs/CHANGE-RISK-MAP.md` if there is one. For a frontend repo, also look in its backend repo.
+3. Read the project's `docs/CHANGE-RISK-MAP.md` if there is one, or the one that the settings name. For a frontend repo, also look in its backend repo.
 4. At level 3, or when a result looks too small, confirm with a text search. CodeGraph does not see links between repos, SQL, or names built at runtime. For an endpoint, search its path in the frontend.
 
 Choose the level by the riskiest behavior that changes, not by the number of lines or the screen it is on. If you are unsure between two, take the higher one.
@@ -110,9 +116,9 @@ Write the manual test cases for this feature or bug before running them, each wi
 | 2 | All of them, by the tester. | The reviewer, at the same time as the tests. | By the tester: every screen related to the component or logic that changed, with the roles involved. |
 | 3 | Same as level 2. | The reviewer and the security reviewer, at the same time. | Level 2 plus corner cases: try hard to break it. Read `references/level-3.md`. |
 
-Helpers: `jdd-tester`, `jdd-reviewer`, `jdd-security-reviewer`. In Claude Code their names start with `jdd:`, such as `jdd:jdd-tester`. If your tool does not have them, follow `references/without-helpers.md`.
+Helpers: `jdd-tester`, `jdd-reviewer`, `jdd-security-reviewer`. In Claude Code their names start with `jdd:`, such as `jdd:jdd-tester`. In Antigravity, run `python SKILL_DIR/scripts/antigravity.py install` before using them: it creates them, or updates them if the skill changed. If it wrote any, tell the user once. If your tool does not have the helpers, or does not see them yet, follow `references/without-helpers.md`.
 
-If the settings name other models for the helpers, use those when you start them.
+If the settings name other models for the helpers, use those when you start them. In Antigravity, pass them to the script instead: `--tester` and `--reviewers`, each `pro`, `flash` or `inherit`.
 
 Helpers start with no context. Give each one the folder, the base branch, the acceptance criteria and its exact task. Give the tester exact commands, links, test users and the test cases word for word. Do not tell the reviewers why you think the code is right.
 

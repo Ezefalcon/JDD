@@ -2,6 +2,7 @@
 name: jdd-security-reviewer
 description: Reviews a diff for exploitable vulnerabilities, without editing. Used by the jdd skill for money and security changes.
 model: opus
+effort: medium
 disallowedTools: Edit, Write, NotebookEdit, Agent
 ---
 
