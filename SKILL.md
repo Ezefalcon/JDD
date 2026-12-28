@@ -80,7 +80,7 @@ It prints a run id. Pass it as `--run <id>` in every later metrics command. If t
 - Level and why.
 - Acceptance criteria: observable results, each one checkable.
 - Affected flows. At level 3, list every one, and give a reason for each one you will not test.
-- Test cases: steps, data and expected result. At level 3, calculate the expected amounts by hand now, before seeing what the app returns.
+- Test cases: where, steps with their data, and expected result, including error cases. At level 3, calculate the expected amounts by hand now, before seeing what the app returns.
 
 **If the change is big, offer a design before building.** Offer it with the plan approval when there is a real decision that would be expensive to undo: new tables or stored data, a contract between repos or with an outside service, a new flow with several screens, or two or more reasonable approaches. Say in a line what the design would settle, and whether you recommend it. The user can approve the plan and go straight to building. If they want the design, read `references/design.md`. Do not offer it only because many files change.
 
@@ -107,7 +107,7 @@ Every change goes through three checks. The level decides how far each one goes.
 - **Code review:** every change is reviewed, at every level. At levels 0 and 1, reread your full diff as if someone else wrote it. From level 2 up, a separate agent does it.
 - **Manual test:** you or the tester use the running app as a person would: open the screen, click, type and compare what appears with what was expected. If the change has no screen, call the API.
 
-Write the manual test cases for this feature or bug before running them, each with its steps, data and expected result. If there was a plan, use the cases in it. For a bug, the first case is the one that failed.
+Write the manual test cases for this feature or bug before running them, each with where it happens, its steps with their data, and the expected result. If there was a plan, use the cases in it. For a bug, the first case is the one that failed. Do not use up the data you will leave for the user's test in step 5.
 
 | Level | Code tests | Code review | Manual test |
 |---|---|---|---|
@@ -141,12 +141,23 @@ Count only real problems, not suggestions.
 
 For level 0, always show the user an image of the change in the conversation, not only a file path. For a color, spacing or layout change, show before and after. If you could not run the app, say so and do not call the change checked. The user does not need to test it, but still approves it before you commit.
 
-For the other levels, leave the environment running with a production build, and open every link yourself first. Then give the user:
+For the other levels, leave the environment running with a production build, and open every link yourself first. Prepare fresh test data for the user, not records you already used, and check its state just before handing over.
 
-- Links, and which test user to sign in with.
-- The 3 to 5 cases that most need their judgment, with steps and expected results.
-- Evidence: commands with their results, and screenshots. Never just "tests pass".
-- What was not tested, and why.
+Give the user only the cases that need their judgment, error cases included. One can be enough, and more than five is rarely useful. **Every case needs a link that opens the exact screen where its result shows**, not the home page or a list to search in. If they act on one screen and the result shows on another, link both.
+
+Write them in the user's language, with the names that appear on the screen. Use a table, or the same parts in a few lines if there is only one case:
+
+> Reload before you start. Sign in as `sales@example.test`. I left orders 1041 and 1042 unpaid for you.
+>
+> | # | Where | What to do | What has to happen |
+> |---|---|---|---|
+> | 1 | [Order 1041](link) | Press "Pay", enter $ 500 and confirm. | It shows "Partly paid", with $ 300 left. The payment is in [its receipts](link). |
+> | 2 | [Order 1042](link) | Enter $ 900, more than the $ 800 owed. | It says the maximum is $ 800 and saves nothing. |
+> | 3 | [Order 1041](link) | After case 1, cancel that payment. | It is "Unpaid" again, with $ 800 left. |
+
+- **Above the cases:** what to do first, which test user to sign in with, and what data you prepared.
+- **In each case:** short steps with the real values to type, a result they can see, and any case that has to go first.
+- **Below them:** in a few lines, what you already tested, with evidence (commands with their results, and screenshots, never just "tests pass"), and what was not tested and why.
 
 At every level, ask for their result and say that their approval also covers committing, pushing and opening the PR.
 

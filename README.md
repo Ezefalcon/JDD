@@ -16,7 +16,7 @@ A skill for coding agents that takes a feature or a bug from request to PR, with
 - **Offers a design for big changes**, after the plan and before any code: decisions, data, contracts and mockups.
 - **Asks how to deliver large changes**: separate PRs or one big PR.
 - **Asks for missing context** instead of guessing. For production data, it writes read-only queries in one `.sql` file.
-- **Shows you the result** before it opens the PR: an image for a cosmetic change, or the app running with test cases for the rest. It never merges.
+- **Shows you the result** before it opens the PR: an image for a cosmetic change, or, for the rest, the app running with fresh data and the cases to try, each with a link to the screen where its result shows. It never merges.
 - **Records tokens, cost and problems found** in each run, to decide which steps are worth keeping.
 
 ## Install

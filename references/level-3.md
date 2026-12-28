@@ -30,4 +30,4 @@ The goal of the manual test is to break the change, not to confirm that it works
 
 ## In the handover
 
-Add a table with each affected flow, the expected result, the actual result, and whether it was tested. An untested flow needs a reason.
+Below the user's cases, add a table with what you tested: each affected flow, the expected result, the actual result, and whether it was tested. An untested flow needs a reason.
